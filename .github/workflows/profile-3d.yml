@@ -1,0 +1,41 @@
+name: GitHub-Profile-3D-Contrib
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "profile-3d-contrib/**"
+  repository_dispatch:
+    types: [sync-profile]
+  schedule:
+    # Fastest interval GitHub Actions allows (every 5 minutes; free on public repos)
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-3d-contrib
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-github-profile-3d-contrib
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: yoshi389111/github-profile-3d-contrib@main
+        env:
+          # Uses PROFILE_PAT (public + private repos/commits) if set, otherwise falls back to GITHUB_TOKEN
+          GITHUB_TOKEN: ${{ secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .
+          git commit -m "Update 3D contribution profile SVG" || exit 0
+          git push
