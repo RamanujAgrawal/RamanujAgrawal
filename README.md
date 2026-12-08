@@ -1,13 +1,12 @@
 <div align="center">
 
-# Hi, I'm Ramanuj Agrawal 👋
+<img src="./intro-banner.svg" alt="Ramanuj Agrawal — Full-Stack &amp; AI Developer" width="100%" />
 
-### Full-Stack & AI Developer — Scalable Web Apps & Intelligent LLM Systems
+<br />
 
 [![GitHub](https://img.shields.io/badge/GitHub-RamanujAgrawal-181717?style=for-the-badge&logo=github)](https://github.com/RamanujAgrawal)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-111827?style=for-the-badge&logo=vercel)](https://your-portfolio-url.com)
-[![Email](https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your.email@example.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ramanujagrawal)
+[![Email](https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ramanujagrawal8@gmail.com)
 
 </div>
 
@@ -20,7 +19,7 @@ I design and build end-to-end products across **full-stack web development**, **
 - **Building:** Scalable web platforms with React, Node.js, and FastAPI backed by PostgreSQL, Redis, and MongoDB
 - **Engineering Focus:** Transactional outbox patterns, rate limiting, circuit breakers, privacy-enforced APIs, and production LLM workflows
 - **Open to:** SDE / Full-Stack / AI Engineering roles and impactful open-source collaborations
-- **Reach me:** `your.email@example.com` *(replace placeholders above before publishing)*
+- **Reach me:** [ramanujagrawal8@gmail.com](mailto:ramanujagrawal8@gmail.com)
 
 ---
 
