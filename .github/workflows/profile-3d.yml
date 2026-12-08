@@ -45,79 +45,88 @@ jobs:
           from PIL import Image, ImageEnhance, ImageOps
 
           svg_path = Path("intro-banner.svg")
-          if not svg_path.exists():
-              raise SystemExit(0)
+          if svg_path.exists():
+              username = os.environ["USERNAME"]
+              token = os.environ["GH_TOKEN"]
+              req = urllib.request.Request(
+                  f"https://api.github.com/users/{username}",
+                  headers={"User-Agent": "profile-sync", "Authorization": f"Bearer {token}"},
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  avatar_url = json.loads(resp.read().decode("utf-8"))["avatar_url"]
 
-          username = os.environ["USERNAME"]
-          token = os.environ["GH_TOKEN"]
-          req = urllib.request.Request(
-              f"https://api.github.com/users/{username}",
-              headers={"User-Agent": "profile-sync", "Authorization": f"Bearer {token}"},
-          )
-          with urllib.request.urlopen(req, timeout=20) as resp:
-              avatar_url = json.loads(resp.read().decode("utf-8"))["avatar_url"]
+              img_req = urllib.request.Request(avatar_url, headers={"User-Agent": "profile-sync"})
+              with urllib.request.urlopen(img_req, timeout=20) as resp:
+                  img_bytes = resp.read()
 
-          img_req = urllib.request.Request(avatar_url, headers={"User-Agent": "profile-sync"})
-          with urllib.request.urlopen(img_req, timeout=20) as resp:
-              img_bytes = resp.read()
+              raw = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
+              bg = Image.new("RGBA", raw.size, (255, 255, 255, 255))
+              src = Image.alpha_composite(bg, raw).convert("L")
 
-          raw = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
-          bg = Image.new("RGBA", raw.size, (255, 255, 255, 255))
-          src = Image.alpha_composite(bg, raw).convert("L")
+              sw, sh = src.size
+              crop_size = min(sw, sh)
+              left = (sw - crop_size) // 2
+              top = max(0, int((sh - crop_size) * 0.15))
+              src_crop = src.crop((left, top, left + crop_size, top + crop_size))
+              src_crop = ImageOps.autocontrast(src_crop, cutoff=1)
+              src_crop = ImageEnhance.Contrast(src_crop).enhance(1.18)
 
-          sw, sh = src.size
-          crop_size = min(sw, sh)
-          left = (sw - crop_size) // 2
-          top = max(0, int((sh - crop_size) * 0.15))
-          src_crop = src.crop((left, top, left + crop_size, top + crop_size))
-          src_crop = ImageOps.autocontrast(src_crop, cutoff=1)
-          src_crop = ImageEnhance.Contrast(src_crop).enhance(1.18)
+              grid_n = 64
+              sampled = src_crop.resize((grid_n, grid_n), Image.Resampling.LANCZOS)
+              cx, cy = 706, 170
+              box_size = 304
+              cell = box_size / grid_n
+              start_x = cx - box_size / 2
+              start_y = cy - box_size / 2
 
-          grid_n = 64
-          sampled = src_crop.resize((grid_n, grid_n), Image.Resampling.LANCZOS)
-          cx, cy = 706, 170
-          box_size = 304
-          cell = box_size / grid_n
-          start_x = cx - box_size / 2
-          start_y = cy - box_size / 2
+              dots = []
+              for r in range(grid_n):
+                  for c in range(grid_n):
+                      nx = (c + 0.5) / grid_n * 2 - 1
+                      ny = (r + 0.5) / grid_n * 2 - 1
+                      if nx + ny < -1.35 or nx - ny < -1.38 or max(abs(nx), abs(ny)) > 0.99:
+                          continue
+                      dist = math.hypot(nx, ny)
+                      if dist > 1.15:
+                          continue
+                      raw_lum = sampled.getpixel((c, r)) / 255.0
+                      lum = raw_lum ** 0.68
+                      edge_fade = 1.0 if dist < 0.92 else max(0.25, 1.0 - (dist - 0.92) / 0.25)
+                      radius = round((0.35 + 1.48 * lum) * edge_fade, 2)
+                      if radius < 0.3:
+                          continue
+                      px = round(start_x + (c + 0.5) * cell, 1)
+                      py = round(start_y + (r + 0.5) * cell, 1)
+                      if raw_lum > 0.80:
+                          color = "#d6d3c9"
+                          op = round(0.86 * edge_fade, 2)
+                      elif raw_lum > 0.30:
+                          color = "#e2dfd7"
+                          op = round((0.38 + 0.54 * lum) * edge_fade, 2)
+                      else:
+                          color = "#64748b"
+                          op = round((0.20 + 0.32 * lum) * edge_fade, 2)
+                      dots.append(f'    <circle cx="{px}" cy="{py}" r="{radius}" fill="{color}" fill-opacity="{op}"/>')
 
-          dots = []
-          for r in range(grid_n):
-              for c in range(grid_n):
-                  nx = (c + 0.5) / grid_n * 2 - 1
-                  ny = (r + 0.5) / grid_n * 2 - 1
-                  if nx + ny < -1.35 or nx - ny < -1.38 or max(abs(nx), abs(ny)) > 0.99:
-                      continue
-                  dist = math.hypot(nx, ny)
-                  if dist > 1.15:
-                      continue
-                  raw_lum = sampled.getpixel((c, r)) / 255.0
-                  lum = raw_lum ** 0.68
-                  edge_fade = 1.0 if dist < 0.92 else max(0.25, 1.0 - (dist - 0.92) / 0.25)
-                  radius = round((0.35 + 1.48 * lum) * edge_fade, 2)
-                  if radius < 0.3:
-                      continue
-                  px = round(start_x + (c + 0.5) * cell, 1)
-                  py = round(start_y + (r + 0.5) * cell, 1)
-                  if raw_lum > 0.80:
-                      color = "#d6d3c9"
-                      op = round(0.86 * edge_fade, 2)
-                  elif raw_lum > 0.30:
-                      color = "#e2dfd7"
-                      op = round((0.38 + 0.54 * lum) * edge_fade, 2)
-                  else:
-                      color = "#64748b"
-                      op = round((0.20 + 0.32 * lum) * edge_fade, 2)
-                  dots.append(f'    <circle cx="{px}" cy="{py}" r="{radius}" fill="{color}" fill-opacity="{op}"/>')
+              content = svg_path.read_text(encoding="utf-8")
+              updated = re.sub(
+                  r"<!-- AVATAR_DOTS_START -->.*?<!-- AVATAR_DOTS_END -->",
+                  "<!-- AVATAR_DOTS_START -->\n" + "\n".join(dots) + "\n    <!-- AVATAR_DOTS_END -->",
+                  content,
+                  flags=re.DOTALL,
+              )
+              svg_path.write_text(updated, encoding="utf-8")
 
-          content = svg_path.read_text(encoding="utf-8")
-          updated = re.sub(
-              r"<!-- AVATAR_DOTS_START -->.*?<!-- AVATAR_DOTS_END -->",
-              "<!-- AVATAR_DOTS_START -->\n" + "\n".join(dots) + "\n    <!-- AVATAR_DOTS_END -->",
-              content,
-              flags=re.DOTALL,
-          )
-          svg_path.write_text(updated, encoding="utf-8")
+          contrib_svg = Path("profile-3d-contrib/profile-night-green.svg")
+          if contrib_svg.exists():
+              c_text = contrib_svg.read_text(encoding="utf-8")
+              c_text = re.sub(
+                  r"<text\b[^>]*>(?:(?!</text>).)*?\d{4}-\d{2}-\d{2}\s*/\s*\d{4}-\d{2}-\d{2}(?:(?!</text>).)*?</text>",
+                  "",
+                  c_text,
+                  flags=re.DOTALL,
+              )
+              contrib_svg.write_text(c_text, encoding="utf-8")
           EOF
 
       - name: Commit & Push
