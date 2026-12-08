@@ -2,11 +2,9 @@
 
 <img src="./intro-banner.svg" alt="Ramanuj Agrawal — Full-Stack &amp; AI Developer" width="100%" />
 
-<br />
+<br /><br />
 
-[![GitHub](https://img.shields.io/badge/GitHub-RamanujAgrawal-181717?style=for-the-badge&logo=github)](https://github.com/RamanujAgrawal)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ramanujagrawal)
-[![Email](https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ramanujagrawal8@gmail.com)
+<a href="https://github.com/RamanujAgrawal"><img src="./assets/btn-github.svg" height="44" alt="GitHub" /></a>&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/ramanujagrawal"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>&nbsp;&nbsp;&nbsp;<a href="mailto:ramanujagrawal8@gmail.com"><img src="./assets/btn-email.svg" height="44" alt="Email Me" /></a>
 
 </div>
 
