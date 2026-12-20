@@ -1338,7 +1338,7 @@
     <rect x="114" y="216" width="2.1" height="2.1" rx="0.4" fill="#e2e8f0" fill-opacity="1.0"/>
     <rect x="117" y="216" width="2.1" height="2.1" rx="0.4" fill="#e2e8f0" fill-opacity="0.87"/>
   </g>
-  <text x="48" y="274" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="0.3">Python / JavaScript / Full-Stack &amp; AI</text>
+  <text x="48" y="274" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="700" letter-spacing="0.2">C++ / Python / JavaScript / Full-Stack &amp; AI</text>
   <text x="48" y="302" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" letter-spacing="0.4">Building scalable web apps &amp; LLM systems</text>
   <g id="hud-rings" fill="none">
     <circle cx="706" cy="170" r="148" stroke="#6366f1" stroke-width="1" stroke-opacity="0.35"/>
